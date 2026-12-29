@@ -2,6 +2,8 @@
 
 > Development is inactive. This repository preserves historical HRM automation and Jules tooling. It is not the actively maintained [HRM application](https://github.com/arii/hrm), which remains a separate project. For newer work, see [Ariel Anders' portfolio](https://arii.github.io/).
 
+README checked against the scripts and the pinned `hrm` submodule commit (`a9c7625`, March 2026) on 2026-12-29. The scripts were not run, because they need a Jules API key.
+
 Operational workspace for HRM automation, tooling, and local development.
 
 This workspace contains unified Python scripts for managing agentic workflows and integrates the `hrm` application as a Git submodule.
@@ -71,7 +73,7 @@ python jules_ops.py delete sessions/<session_id>
 python github-ops/check_branch_session.py <branch|#pr|issue>
 
 # Process a specific PR
-python github-ops/process_pr.py --pr-number 123
+python github-ops/process_pr.py 123
 ```
 
 ### Session Operations (`session-ops/`)
@@ -143,18 +145,20 @@ bash scripts/clean-worktrees.sh
 
 ```bash
 cd hrm
-npm install
-npm run test
+pnpm install
+pnpm run test
+```
+
+The app uses pnpm (it ships a `pnpm-lock.yaml` and its scripts call `pnpm`).
 
 - Preferred local-first verification:
 
 ```bash
 cd hrm
-npm run verify
+pnpm run verify
 ```
 
 This executes the app’s full local verification flow and posts results directly (no GitHub Actions runners). The PR processor uses this by default.
-```
 
 ### Dev Container
 
@@ -168,8 +172,8 @@ If you use VS Code Dev Containers, this workspace will automatically initialize 
 
 ### Cross-References
 
-- App testing and conventions: see `hrm/TESTING.md` and `hrm/README.md`.
-- The workspace enforces a local-first process; prefer `npm run verify` inside `hrm/` instead of CI runners.
+- App testing and conventions: see `hrm/docs/TESTING.md` and `hrm/README.md`.
+- The workspace enforces a local-first process; prefer `pnpm run verify` inside `hrm/` instead of CI runners.
 
 ---
 
@@ -182,7 +186,7 @@ If you use VS Code Dev Containers, this workspace will automatically initialize 
 		- `hrm/app/api/auth/[...nextauth]/route.ts`
 		- `hrm/app/client/control/page.tsx`
 		- `hrm/playwright.config.ts`, `hrm/tests/`, `hrm/Dockerfile`
-- Local verification issues (`npm run verify`):
-	- Run `npm install` in `hrm/` and re-run.
+- Local verification issues (`pnpm run verify`):
+	- Run `pnpm install` in `hrm/` and re-run.
 	- Check environment variables and secrets expected by the app.
 	- Review PR comment for attached logs and structure analyzer output.
